@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d110e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Военный комиссариат г. Могилёва и Могилёвского района — Дело №19-ДК</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background tactical grid & subtle scanline -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-scanline" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Full-screen celebration Canvas (confetti + flying beer emojis) -->
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Golden shockwave ring for finale reveal -->
+  <div id="shockwave" class="shockwave" aria-hidden="true"></div>
+
+  <!-- Error toast banner -->
+  <div id="errorToast" class="error-toast" role="alert" aria-live="assertive">
+    🚨 Ну ты чё, долбаёб? Думай лучше.
+  </div>
+
+  <!-- App Shell -->
+  <div id="appShell" class="app-shell">
+    <!-- Official Sticky Header -->
+    <header class="portal-header">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="emblem" aria-hidden="true">
+            <svg viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 2L33 7.5V19.5C33 28.8 26.6 35.6 18 38.5C9.4 35.6 3 28.8 3 19.5V7.5L18 2Z" fill="#18221a" stroke="#fbbf24" stroke-width="1.8"/>
+              <path d="M18 5.8L29.5 10V19.3C29.5 26.7 24.5 32.1 18 34.6C11.5 32.1 6.5 26.7 6.5 19.3V10L18 5.8Z" fill="#121a14" stroke="rgba(74,222,128,0.35)" stroke-width="1"/>
+              <polygon points="18,10.5 20.1,16.4 26.3,16.5 21.3,20.2 23.1,26.1 18,22.6 12.9,26.1 14.7,20.2 9.7,16.5 15.9,16.4" fill="#fbbf24"/>
+            </svg>
+          </div>
+          <div class="header-titles">
+            <div class="header-org">ВОЕННЫЙ КОМИССАРИАТ Г. МОГИЛЁВА И МОГИЛЁВСКОГО РАЙОНА</div>
+            <div class="header-meta">
+              <span class="status-dot"></span>
+              <span>АИС «ПРИЗЫВ-РБ»</span>
+              <span class="meta-sep">|</span>
+              <span class="case-id">ДЕЛО №19-ДК</span>
+            </div>
+          </div>
+        </div>
+        <button id="soundToggle" class="sound-btn" type="button" aria-label="Переключить звук" title="Звук">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main class="stage">
+      <!-- ==================== SCREEN 1: LOADING ==================== -->
+      <section id="screen-loading" class="screen screen--active" aria-label="Загрузка личного дела">
+        <div class="terminal-card">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+
+          <div class="terminal-topbar">
+            <span class="term-tag">РЕЕСТР ПРИЗЫВНИКОВ РБ // МОГИЛЁВ</span>
+            <span class="term-live"><i class="blink-dot"></i> СОЕДИНЕНИЕ</span>
+          </div>
+
+          <div class="terminal-body">
+            <div id="bootLog" class="boot-log" aria-live="polite"></div>
+            <span id="bootCursor" class="boot-cursor">▋</span>
+          </div>
+
+          <div class="boot-progress-wrap">
+            <div class="boot-progress-head">
+              <span id="bootStatusText">Инициализация запроса...</span>
+              <span id="bootPercent" class="mono-num">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="bootProgressFill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: DOSSIER CARD ==================== -->
+      <section id="screen-dossier" class="screen" aria-label="Карточка призывника" hidden>
+        <div class="dossier-card">
+          <div class="card-corner tl"></div>
+          <div class="card-corner tr"></div>
+          <div class="card-corner bl"></div>
+          <div class="card-corner br"></div>
+
+          <div class="dossier-head">
+            <div class="dossier-badge">ЭЛЕКТРОННОЕ ЛИЧНОЕ ДЕЛО</div>
+            <div class="dossier-code">№19-ДК / МГЛ</div>
+          </div>
+
+          <div class="dossier-profile">
+            <div class="avatar-box" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect width="64" height="64" rx="8" fill="#101712"/>
+                <circle cx="32" cy="24" r="11" stroke="#4ade80" stroke-width="2" fill="rgba(74,222,128,0.1)"/>
+                <path d="M14 54C14 43.5 21.8 38 32 38C42.2 38 50 43.5 50 54" stroke="#4ade80" stroke-width="2" fill="rgba(74,222,128,0.08)"/>
+              </svg>
+              <span class="avatar-tag">ID 2007</span>
+            </div>
+            <div class="profile-summary">
+              <div class="profile-label">ПРИЗЫВНИК</div>
+              <h1 class="profile-name">Колпаков Дмитрий Андреевич</h1>
+              <div class="profile-status-pill">
+                <span class="pulse-amber"></span>
+                Подлежит весеннему призыву
+              </div>
+            </div>
+          </div>
+
+          <dl class="dossier-grid">
+            <div class="dossier-row">
+              <dt>Дата рождения</dt>
+              <dd class="mono-val">19.12.2007</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Возраст</dt>
+              <dd class="mono-val">19 лет</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Комиссариат</dt>
+              <dd>г. Могилёв, пер. Комиссариатский, 4</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Статус учёта</dt>
+              <dd class="val-amber">Подлежит весеннему призыву</dd>
+            </div>
+          </dl>
+
+          <div class="dossier-notice">
+            <span class="notice-icon" aria-hidden="true">i</span>
+            <p>Для подтверждения личности и формирования личного дела необходимо пройти обязательное тестирование.</p>
+          </div>
+
+          <button id="startQuizBtn" class="btn-primary" type="button">
+            <span>ПРОЙТИ ТЕСТИРОВАНИЕ →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: QUIZ (9 QUESTIONS) ==================== -->
+      <section id="screen-quiz" class="screen" aria-label="Обязательное тестирование" hidden>
+        <div class="quiz-shell">
+          <div class="quiz-hud">
+            <div class="quiz-hud-top">
+              <span id="quizCounter" class="quiz-counter">Вопрос 1 из 9</span>
+              <span id="errorCounter" class="error-counter">Ошибки: <strong>0</strong></span>
+            </div>
+            <div class="progress-track">
+              <div id="quizProgressFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="questionCard" class="question-card">
+            <div class="card-corner tl"></div>
+            <div class="card-corner tr"></div>
+            <div class="card-corner bl"></div>
+            <div class="card-corner br"></div>
+
+            <div class="q-meta">
+              <span id="qCode" class="q-code">ПРОВЕРКА // 01</span>
+              <span id="qMultiBadge" class="q-multi-badge" hidden>МУЛЬТИВЫБОР</span>
+            </div>
+
+            <h2 id="qTitle" class="q-title"></h2>
+            <div id="qHint" class="q-hint" hidden></div>
+
+            <div id="qOptions" class="q-options"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: FINALE ==================== -->
+      <section id="screen-finale" class="screen" aria-label="Постановление комиссии и поздравление" hidden>
+        <div class="finale-card">
+          <div class="card-corner tl gold"></div>
+          <div class="card-corner tr gold"></div>
+          <div class="card-corner bl gold"></div>
+          <div class="card-corner br gold"></div>
+
+          <!-- Official slammed stamp -->
+          <div class="stamp-stage">
+            <div id="stampSeal" class="stamp-seal">
+              <div class="stamp-inner">
+                <span class="stamp-top">КОМИССИЯ Г. МОГИЛЁВА</span>
+                <span class="stamp-main">ГОДЕН А-19</span>
+                <span class="stamp-sub">ДЕЛО №19-ДК • 19.12.2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shimmering celebration headline -->
+          <div class="finale-hero">
+            <div class="beer-animated" aria-hidden="true">🍺</div>
+            <h1 class="finale-headline">КРАСАВА! С МЕНЯ ПИВО!</h1>
+            <div class="finale-subline">Звание 19-летнего официально подтверждено</div>
+          </div>
+
+          <!-- Personal Greeting Block ONLY from Vlad -->
+          <div class="greeting-box">
+            <div class="greeting-title">📩 Личное поздравление от Влада:</div>
+            <p class="greeting-text">
+              Поздравляю с днём рождения, голова! Желаю счастья, крепкого здоровья, благополучия, чтобы денег было больше. Конечно, чтобы служба прошла легко и незаметно, и всего самого наилучшего!!!
+            </p>
+          </div>
+
+          <!-- Secret Video Pulsing Gradient Button -->
+          <button id="openVideoBtn" class="btn-secret-video" type="button">
+            <span class="btn-secret-glow" aria-hidden="true"></span>
+            <span class="btn-secret-label">🎬 СМОТРЕТЬ СЕКРЕТНОЕ ВИДЕО</span>
+          </button>
+
+          <!-- Extra Beer & Fireworks Button -->
+          <button id="moreBeerBtn" class="btn-secondary-party" type="button">
+            БАХНУТЬ ЕЩЁ ПИВА И САЛЮТ 🍺🎆
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Subtle Official Footer -->
+    <footer class="portal-footer">
+      <span>Республика Беларусь • г. Могилёв, пер. Комиссариатский, 4</span>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Mobile-Optimized Video Modal -->
+  <div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-label="Секретное видеопоздравление" hidden>
+    <div id="videoBackdrop" class="video-backdrop"></div>
+    <div class="video-dialog">
+      <div class="video-dialog-bar">
+        <span class="video-dialog-title">🎬 СЕКРЕТНЫЙ АРХИВ • ДЕЛО №19-ДК</span>
+        <button id="closeVideoBtn" class="video-close-btn" type="button" aria-label="Закрыть видео">✕</button>
+      </div>
+      <div class="video-frame">
+        <video
+          id="secretVideo"
+          src="assets/Dima_19_Years_Friendship.mp4"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
